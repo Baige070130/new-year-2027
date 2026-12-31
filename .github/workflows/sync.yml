@@ -9,8 +9,8 @@ permissions:
   contents: write
 
 env:
-  SOURCE_URL: https://aka.doubaocdn.com/s/b32hpEgRav
-  SOURCE_SHA256: 6e82e5e119f88a290ddf9fa057bc923520f335a7a70746a0ebfe5f51701a965e
+  SOURCE_URL: https://aka.doubaocdn.com/s/otmswCg2gR
+  SOURCE_SHA256: 1b5f17eeb200f218b8c891cdcd9831597e1c0fc9ad3c02a61370fb8b0c84a3aa
 
 jobs:
   sync:
@@ -38,7 +38,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add index.html .nojekyll
-            git commit -m "发布：更新 2027 新年倒计时网页（时钟滴答声）"
+            git commit -m "发布：加入巍巍和东东合照月亮与专属文案"
             git push
           else
             echo "源码已是最新，无需提交"
