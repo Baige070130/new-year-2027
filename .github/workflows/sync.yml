@@ -9,8 +9,8 @@ permissions:
   contents: write
 
 env:
-  SOURCE_URL: https://aka.doubaocdn.com/s/otmswCg2gR
-  SOURCE_SHA256: 1b5f17eeb200f218b8c891cdcd9831597e1c0fc9ad3c02a61370fb8b0c84a3aa
+  SOURCE_URL: https://aka.doubaocdn.com/s/kmUfuHLjVk
+  SOURCE_SHA256: d022fe79641f229dd6963581611b0f2ca729a9bf3413eb4cb49a983fcb3783b2
 
 jobs:
   sync:
@@ -38,7 +38,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add index.html .nojekyll
-            git commit -m "发布：加入巍巍和东东合照月亮与专属文案"
+            git commit -m "发布：巍巍和东东拍立得合照版"
             git push
           else
             echo "源码已是最新，无需提交"
