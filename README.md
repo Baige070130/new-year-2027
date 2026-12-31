@@ -2,6 +2,10 @@
 
 一个纯单文件 HTML 的跨年倒计时网页：星空、飘雪、灯笼、中式阁楼与城市天际线，**烟花只在 00:00 准时绽放**。
 
+## 在线访问
+
+GitHub Pages：<https://baige070130.github.io/>（站点源码发布在 [baige070130.github.io](https://github.com/Baige070130/baige070130.github.io) 仓库，本仓库为同一份源码镜像）
+
 ## 特点
 
 - **严格卡点**：以设备本地时间计算距离下一个 1 月 1 日 00:00 的倒计时；零点之前只倒计时，点击屏幕也不会放烟花。
@@ -10,11 +14,3 @@
 - **音效**：Web Audio 实时合成的升空与爆炸声，可通过右下角按钮一键开关。
 - **新年元素**：灯笼、月亮、星空、飘雪，以及城市天际线与中式飞檐阁楼剪影。
 - **零依赖**：原生 HTML/CSS/JS，单个 `index.html` 直接打开即可，适配手机与桌面。
-
-## 访问
-
-GitHub Pages：<https://baige070130.github.io/new-year-2027/>
-
-## 部署
-
-推送到 `main` 分支后，GitHub Actions 会自动发布到 GitHub Pages（见 `.github/workflows/deploy.yml`）。
