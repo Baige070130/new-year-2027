@@ -1,0 +1,45 @@
+name: Sync 新年倒计时 source
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  SOURCE_URL: https://aka.doubaocdn.com/s/LKDdzXafTU
+  SOURCE_SHA256: 8aec853c26dcc54570c9bd22b0505514f7b0939cde13034b2ca74de5c0433433
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: 准备网页源文件
+        run: |
+          set -euo pipefail
+          if [ ! -s index.html ]; then
+            echo "仓库内没有 index.html，从源地址下载并校验"
+            curl -fsSL --retry 3 --retry-delay 2 "$SOURCE_URL" -o index.html
+            echo "${SOURCE_SHA256}  index.html" | sha256sum -c -
+          else
+            echo "使用仓库内 index.html"
+          fi
+          touch .nojekyll
+
+      - name: 提交源码到 main
+        run: |
+          set -euo pipefail
+          if [ -n "$(git status --porcelain index.html .nojekyll)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add index.html .nojekyll
+            git commit -m "发布：更新给巍巍的 2027 新年倒计时网页"
+            git push
+          else
+            echo "源码已是最新，无需提交"
+          fi
