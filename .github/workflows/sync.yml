@@ -9,8 +9,8 @@ permissions:
   contents: write
 
 env:
-  SOURCE_URL: https://aka.doubaocdn.com/s/QrScEPCyU1
-  SOURCE_SHA256: 36fa7c2708cfc0727aa74fa78cf35428a2155607498c9ee0c63568140b4f0319
+  SOURCE_URL: https://aka.doubaocdn.com/s/qBLdSMP7OW
+  SOURCE_SHA256: 24c44f0652d4a5b7c9bef93d379d3e89f5546e57d55bbff902d131a895548243
 
 jobs:
   sync:
@@ -38,7 +38,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add index.html .nojekyll
-            git commit -m "发布：巍巍和东东四张拍立得照片墙"
+            git commit -m "发布：巍巍和东东七张拍立得照片墙"
             git push
           else
             echo "源码已是最新，无需提交"
